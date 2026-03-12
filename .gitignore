@@ -1,0 +1,12 @@
+node_modules/
+.env
+
+# Keep watch folders in git, but ignore generated contents
+watch/input/*
+!watch/input/.gitignore
+
+watch/output/*
+!watch/output/.gitignore
+
+watch/processed/*
+!watch/processed/.gitignore

@@ -1,0 +1,21 @@
+services:
+  docx-watchfolder:
+    build: .
+    container_name: docx-watchfolder
+    restart: unless-stopped
+
+    volumes:
+      - ./watch/input:/watch/input
+      - ./watch/output:/watch/output
+      - ./watch/processed:/watch/processed
+      - ./watch/failed:/watch/failed
+
+    env_file:
+      - .env
+
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node src/index.js"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
